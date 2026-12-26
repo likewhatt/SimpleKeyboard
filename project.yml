@@ -1,0 +1,43 @@
+
+name: SimpleKeyboard
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.0"
+
+targets:
+  SimpleKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/KeyboardApp
+    dependencies:
+      - target: KeyboardExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.simplekeyboard
+        PRODUCT_NAME: SimpleKeyboard
+        INFOPLIST_KEY_CFBundleDisplayName: Simple Keyboard
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+
+  KeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Sources/KeyboardExtension
+    info:
+      path: Sources/KeyboardExtension/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.simplekeyboard.keyboard
+        PRODUCT_NAME: KeyboardExtension
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        SWIFT_VERSION: "5.0"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CODE_SIGNING_ALLOWED: NO
